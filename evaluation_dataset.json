@@ -1,0 +1,95 @@
+
+[
+    {
+        "id": 1,
+        "question": "What is the candidate's highest educational qualification?",
+        "relevant_chunks": [
+            "cv.pdf_p1_c1",
+            "cv.pdf_p1_c12"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 2,
+        "question": "What programming languages does the candidate know?",
+        "relevant_chunks": [
+            "cv.pdf_p1_c2"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 3,
+        "question": "Where did the candidate work as a test engineer?",
+        "relevant_chunks": [
+            "cv.pdf_p1_c6"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 4,
+        "question": "What experience does the candidate have with SQL?",
+        "relevant_chunks": [
+            "cv.pdf_p1_c4",
+            "cv.pdf_p1_c6",
+            "cv.pdf_p1_c7"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 5,
+        "question": "What accuracy did the multimodal satellite classification model achieve?",
+        "relevant_chunks": [
+            "cv.pdf_p1_c11"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 6,
+        "question": "What cloud and DevOps technologies does the candidate know?",
+        "relevant_chunks": [
+            "cv.pdf_p1_c3"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 7,
+        "question": "What certifications does the candidate have?",
+        "relevant_chunks": [
+            "cv.pdf_p1_c12",
+            "cv.pdf_p1_c13"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 8,
+        "question": "How did the candidate build the document question answering system?",
+        "relevant_chunks": [
+            "cv.pdf_p1_c8"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 9,
+        "question": "What experience does the candidate have in cooking Italian food?",
+        "relevant_chunks": [],
+        "answerable": false
+    },
+    {
+        "id": 10,
+        "question": "What professional experience does the candidate have as a commercial airline pilot?",
+        "relevant_chunks": [],
+        "answerable": false
+    },
+    {
+        "id": 11,
+        "question": "Which medical school did the candidate attend?",
+        "relevant_chunks": [],
+        "answerable": false
+    },
+    {
+        "id": 12,
+        "question": "What awards has the candidate won for professional football?",
+        "relevant_chunks": [],
+        "answerable": false
+    }
+]

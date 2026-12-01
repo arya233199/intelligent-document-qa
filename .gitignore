@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/
+storage/
+demo_storage/
+benchmark_results/
+evaluation_results/
+prompt_results/
