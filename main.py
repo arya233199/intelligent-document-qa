@@ -66,6 +66,8 @@ LLM_MODEL = "qwen2.5:1.5b"
 
 TEMPERATURE = 0.0
 
+REPEAT_PENALTY = 1.2
+
 CONTEXT_WINDOW = 2048
 
 MAX_OUTPUT_TOKENS = 128
@@ -593,6 +595,8 @@ def main():
 
     print("Temperature:", TEMPERATURE)
 
+    print("Repeat penalty:", REPEAT_PENALTY)
+
     print("Context window:", CONTEXT_WINDOW)
 
     if not PDF_PATH.is_file():
@@ -612,7 +616,8 @@ def main():
             model_name=LLM_MODEL,
             temperature=TEMPERATURE,
             context_window=CONTEXT_WINDOW,
-            max_tokens=MAX_OUTPUT_TOKENS
+            max_tokens=MAX_OUTPUT_TOKENS,
+            repeat_penalty=REPEAT_PENALTY
         )
 
         llm_client.check_connection()

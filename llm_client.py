@@ -12,7 +12,11 @@ class LLMClient:
         temperature=0.1,
         context_window=2048,
         max_tokens=128,
-        timeout=180
+        timeout=180,
+        repeat_penalty=None,
+        repeat_last_n=None,
+        top_k=None,
+        top_p=None
     ):
 
         self.model_name = model_name
@@ -27,9 +31,17 @@ class LLMClient:
 
         self.timeout = timeout
 
+        self.repeat_penalty = repeat_penalty
+
+        self.repeat_last_n = repeat_last_n
+
+        self.top_k = top_k
+
+        self.top_p = top_p
+
 
     # ======================================
-    # CHECK MODEL AVAILABILITY
+    # CHECK OLLAMA CONNECTION
     # ======================================
 
     def check_connection(self):
@@ -51,15 +63,42 @@ class LLMClient:
         if self.model_name not in models:
 
             raise RuntimeError(
-                f"Model {self.model_name} "
-                "is not installed."
+                f"Model {self.model_name} is not installed."
             )
 
         return True
 
 
     # ======================================
-    # GENERATE RESPONSE
+    # BUILD GENERATION OPTIONS
+    # ======================================
+
+    def build_options(self):
+
+        options = {
+            "temperature": self.temperature,
+            "num_ctx": self.context_window,
+            "num_predict": self.max_tokens
+        }
+
+        optional_parameters = {
+            "repeat_penalty": self.repeat_penalty,
+            "repeat_last_n": self.repeat_last_n,
+            "top_k": self.top_k,
+            "top_p": self.top_p
+        }
+
+        for key, value in optional_parameters.items():
+
+            if value is not None:
+
+                options[key] = value
+
+        return options
+
+
+    # ======================================
+    # GENERATE ANSWER
     # ======================================
 
     def generate(
@@ -98,11 +137,7 @@ class LLMClient:
             "model": self.model_name,
             "messages": messages,
             "stream": False,
-            "options": {
-                "temperature": self.temperature,
-                "num_ctx": self.context_window,
-                "num_predict": self.max_tokens
-            }
+            "options": self.build_options()
         }
 
         start = time.perf_counter()
@@ -117,9 +152,7 @@ class LLMClient:
 
         data = response.json()
 
-        latency = (
-            time.perf_counter() - start
-        )
+        latency = time.perf_counter() - start
 
         answer = data["message"]["content"]
 
