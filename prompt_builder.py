@@ -6,6 +6,26 @@ class PromptBuilder:
         "If the answer is missing, say Not stated."
     )
 
+    ADVANCED_SYSTEM_PROMPT = (
+        "You are a document question-answering assistant.\n"
+        "Answer using only the supplied context.\n"
+        "Follow these rules:\n"
+        "1. Answer the exact question asked.\n"
+        "2. Include only directly relevant information.\n"
+        "3. Do not copy entire sections of the document.\n"
+        "4. Respect the category requested in the question.\n"
+        "5. Do not confuse programming languages with "
+        "frameworks, APIs, tools or technical concepts.\n"
+        "6. Examine all supplied sources before deciding "
+        "that information is missing.\n"
+        "7. Recognise equivalent terms and descriptions.\n"
+        "8. Do not invent information.\n"
+        "9. If the answer is absent from all sources, "
+        "respond exactly: Not stated.\n"
+        "10. Keep the answer concise."
+    )
+
+
     def __init__(
         self,
         system_prompt=None,
@@ -15,7 +35,7 @@ class PromptBuilder:
         if max_question_chars <= 0:
 
             raise ValueError(
-                "Question limit must be positive."
+                "Maximum question length must be positive."
             )
 
         if system_prompt is None:
@@ -38,10 +58,6 @@ class PromptBuilder:
 
         self.max_question_chars = max_question_chars
 
-
-    # ======================================
-    # VALIDATE INPUTS
-    # ======================================
 
     def validate_inputs(self, question, context):
 
@@ -72,17 +88,16 @@ class PromptBuilder:
         if len(question.strip()) > self.max_question_chars:
 
             raise ValueError(
-                "Question exceeds the character limit."
+                "Question exceeds maximum length."
             )
 
 
-    # ======================================
-    # BUILD PROMPT
-    # ======================================
-
     def build(self, question, context):
 
-        self.validate_inputs(question, context)
+        self.validate_inputs(
+            question,
+            context
+        )
 
         question = question.strip()
 
@@ -90,9 +105,9 @@ class PromptBuilder:
 
         user_prompt = (
             "Context:\n"
-            f"{context}\n\n"
-            "Question:\n"
-            f"{question}"
+            + context
+            + "\n\nQuestion:\n"
+            + question
         )
 
         return {
